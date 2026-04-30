@@ -1,0 +1,97 @@
+🧱 Phase 1 — Core Scanner MVP (Prototype)
+Goal: Scan product → return basic safety/ingredient breakdown
+Mobile/web app UI (simple scanner screen)
+Barcode + image input
+Basic OCR (label reading)
+Ingredient parsing (raw text → list)
+Simple rule engine:
+“harmful / questionable / safe” flags
+Basic product display result page
+🧠 Supabase schema (YES — start here)
+Use Supabase from day 1 for structure, but minimal:
+products
+ingredients
+scans
+users
+👉 You only store:
+scanned text
+parsed ingredients
+timestamp
+product lookup result
+🧪 Phase 2 — Intelligence Layer (Differentiation vs Yuka)
+Goal: Make it smarter than just “ingredient checker”
+Ingredient scoring system (toxicity, allergies, endocrine disruptors)
+Add “why it’s flagged” explanations
+Alternatives engine (VERY important for your vision)
+Category detection (food, cosmetics, cleaning products)
+🧠 Supabase expansion
+Add tables:
+ingredient_risks
+health_categories
+product_flags
+alternatives
+👉 This is where schema becomes your brain system, not just storage.
+🌍 Phase 3 — Firecrawl + Product Intelligence
+Goal: Break Yuka limitation (no real-world web intelligence)
+Firecrawl scraping:
+product websites
+ingredient databases
+Amazon / Walmart listings
+Auto-enrich product data
+Live updates to ingredient database
+🧠 Supabase usage
+external_sources
+product_enrichment_queue
+scraped_data_raw
+👉 Now Supabase becomes your data ingestion pipeline
+🧬 Phase 4 — “Holistic Health Engine” (Your differentiator)
+Goal: Not just “bad/good” → lifestyle intelligence
+Add:
+Organic / plant-based scoring
+Vegan / cruelty-free detection
+“Cleaner alternative” suggestions
+Price vs health tradeoff scoring
+“risk exposure over time” model
+🧠 Supabase schema upgrade
+health_profiles
+user_preferences
+dietary_modes (vegan, keto, allergy-safe)
+recommendation_engine_logs
+🧠 Phase 5 — AI Recommendation Layer
+Goal: Personalized intelligence
+User health profile
+AI suggests safer swaps automatically
+“If you buy this often → risk summary”
+Shopping assistant mode
+🧠 Supabase becomes critical here
+user_behavior
+recommendation_history
+health_scores_over_time
+🏢 Phase 6 — Enterprise / Location Layer
+Goal: your “killer feature vs Yuka”
+Geo-based product safety insights
+Store-level recommendations (“this store has cleaner options”)
+Enterprise dashboards (brands, suppliers, compliance)
+🧠 Supabase schema
+locations
+stores
+product_availability
+enterprise_accounts
+audit_logs
+⚙️ When Supabase Should Be Introduced (Simple Rule)
+✔ Start Supabase in Phase 1
+BUT only for:
+auth
+basic product + scan storage
+❌ Do NOT overbuild early schema
+🔥 Expand schema in Phase 2 onward when:
+you introduce scoring logic
+alternatives engine starts
+AI recommendations begin
+💡 Core Architecture Insight (Important)
+Neutralens should NOT be:
+“scan → show ingredients”
+It should be:
+“scan → understand health impact → suggest safer life alternatives”
+Supabase evolves from:
+storage → intelligence layer → behavioral system → enterprise data engine

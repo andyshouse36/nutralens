@@ -1,0 +1,156 @@
+USER INTERFACE RULES: NO EMOJIS BE USED FOR ICONS OR FUNCTIONAL ELEMENTS. REPLACE THEM WITH LUCIDE-REACT ICONS OR ANOTHER CLEAN,SVG BASED LIBRARY. USE A PROFESSIONAL HIGH END , PROFESSIONAL BRANDING. ELIMINATE ALL PLACEHOLDERS SYLES , USE CLEAN PROFESSIONAL ICONGRAPHY INTENTIONAL LAYOUT . BE PRODUCTION READY!
+# NEUTRALENS DESIGN SYSTEM — CORE RULES
+
+## 1. DESIGN PHILOSOPHY
+Neutralens UI must feel:
+- Clean, calm, and intelligent
+- Rooted in **holistic health + real food**
+- Minimal but **premium and intentional**
+- Inspired by: Apple Health + Headspace + modern wellness brands
+
+The interface should feel like:
+> "Clarity through a lens" — users are discovering truth about what they consume
+
+---
+
+## 2. VISUAL LANGUAGE
+
+### Core Theme
+- Light, natural, airy backgrounds
+- Soft shadows, subtle depth
+- Organic + real-world textures (food, plants, natural light)
+
+### Color Palette
+- Base: Warm whites / soft beige
+- Accent: Fresh greens (health, plant-based)
+- Secondary: Earth tones (avocado, grain, wood)
+- Avoid: harsh blacks, neon colors, overly techy blues
+
+---
+
+## 3. LENS CONCEPT (CRITICAL)
+The "Lens" is the core metaphor of the product.
+
+All scanning + analysis UI must reflect:
+- Circular focus elements
+- Soft glowing rings / ripple effects
+- Depth + transparency layers
+- "Looking into something deeper"
+
+Use:
+- Blur outside focal area
+- Highlight inside the lens
+- Subtle motion (breathing, pulsing)
+
+---
+
+## 4. IMAGERY DIRECTION
+
+Always prioritize:
+- Real, vibrant, healthy food (NOT stock-looking junk)
+- Ingredients in natural form (avocado, greens, grains, seeds)
+- Lifestyle context (kitchen, sunlight, clean surfaces)
+
+Avoid:
+- Ultra-processed food visuals
+- Artificial or overly commercial imagery
+
+---
+
+## 5. UI COMPONENT STYLE
+
+### Cards
+- Rounded (16px–24px radius)
+- Soft shadows (not harsh)
+- Slight glass / translucency allowed
+
+### Buttons
+- Soft, pill-shaped
+- Primary: green accent
+- Secondary: neutral with subtle border
+
+### Icons
+- Thin, modern, minimal
+- Nature + health inspired (leaf, water, seed, scan)
+
+---
+
+## 6. TYPOGRAPHY
+
+- Clean sans-serif (Inter / SF Pro style)
+- Light to medium weight
+- Generous spacing
+- Avoid bold-heavy UI
+
+Tone:
+- Calm, guiding, intelligent
+- Never aggressive or alarmist
+
+---
+
+## 7. UX PRINCIPLES
+
+### When scanning:
+- Focus user attention through the "lens"
+- Fade distractions
+- Emphasize clarity + discovery
+
+### When showing results:
+- Simple breakdown:
+  - Ingredients
+  - Harmful flags
+  - Better alternatives
+
+### Always include:
+- "Better choice" suggestions
+- Holistic context (organic, plant-based, cleaner)
+
+---
+
+## 8. MICRO-INTERACTIONS
+
+- Gentle animations only
+- No sharp or fast transitions
+- Use:
+  - Fade
+  - Scale
+  - Soft pulse
+
+Goal: feel alive, not busy
+
+---
+
+## 9. BRAND VOICE IN UI
+
+Speak like:
+- A calm expert
+- A wellness guide
+
+Not:
+- A strict nutrition app
+- Not fear-based
+
+Example:
+❌ "This product is dangerous"
+✅ "This product contains ingredients you may want to limit"
+
+---
+
+## 10. OVERALL EXPERIENCE
+
+The app should feel like:
+> A smart, calm lens helping you make better decisions in a noisy world
+
+NOT:
+- A scanner tool
+- A calorie tracker
+- A medical dashboard
+
+---
+
+## FINAL RULE
+
+Every screen must answer:
+👉 "Does this feel like clarity, health, and trust?"
+
+If not — simplify.
