@@ -1,111 +1,161 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { Camera, Search, ShieldCheck, Barcode } from 'lucide-react';
-import { supabase } from './supabase';
+import { useEffect, useState } from 'react';
+import { ScanLine, Search, User, type LucideIcon } from 'lucide-react';
+import { defaultProfile, loadProfile, saveProfile, fetchRemoteProfile, pushRemoteProfile } from '../lib/profile';
+import { useSession } from '../lib/auth';
+import type { UserProfile } from '../lib/types';
+import { ScanScreen } from './screens/ScanScreen';
+import { SearchScreen } from './screens/SearchScreen';
+import { ProfileScreen } from './screens/ProfileScreen';
+import { AuthScreen } from './screens/AuthScreen';
+import { OnboardingScreen } from './screens/OnboardingScreen';
+import { isOnboardedLocal, markOnboardedLocal, clearOnboardedLocal } from '../lib/onboarding';
 
-export default function CoreScanner() {
-    const [isScanning, setIsScanning] = useState(false);
-    const [scannedBarcode, setScannedBarcode] = useState<string | null>(null);
-    const [productInfo, setProductInfo] = useState<any | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
+type Tab = 'scan' | 'search' | 'profile';
 
+export default function Home() {
+    const session = useSession();
+    const [guest, setGuest] = useState(false);
+    const [tab, setTab] = useState<Tab>('scan');
+    const [profile, setProfile] = useState<UserProfile>(defaultProfile);
+    const [onboarded, setOnboarded] = useState(false);
+
+    useEffect(() => { setProfile(loadProfile()); setOnboarded(isOnboardedLocal()); }, []);
+
+    // Persist guest mode across reloads so anonymous users don't keep seeing the gate.
     useEffect(() => {
-        if (isScanning && !scannedBarcode) {
-            setIsLoading(true);
-            const scanTimeout = setTimeout(() => {
-                const simulatedBarcode = "012345678905";
-                setScannedBarcode(simulatedBarcode);
-            }, 3000);
-            return () => clearTimeout(scanTimeout);
-        }
-    }, [isScanning, scannedBarcode]);
+        if (typeof window === 'undefined') return;
+        if (window.localStorage.getItem('neutralens.guest') === '1') setGuest(true);
+    }, []);
+    function continueAsGuest() {
+        if (typeof window !== 'undefined') window.localStorage.setItem('neutralens.guest', '1');
+        setGuest(true);
+    }
 
+    // When the user signs in: pull their cloud profile if it exists; otherwise
+    // upload the local one so they don't lose what they've configured as a guest.
     useEffect(() => {
-        if (scannedBarcode && !productInfo) {
-            const fetchProduct = async () => {
-                setIsLoading(true);
+        if (!session || session === 'loading') return;
+        const userId = session.user.id;
+        let active = true;
+        (async () => {
+            const remote = await fetchRemoteProfile(userId);
+            if (!active) return;
+            if (remote) {
+                setProfile(remote);
+                saveProfile(remote);
+            } else {
+                const local = loadProfile();
+                await pushRemoteProfile(userId, local);
+            }
+        })();
+        return () => { active = false; };
+    }, [session]);
 
-                // Attempt lookup in Supabase
-                const { data } = await supabase
-                    .from('products')
-                    .select('*')
-                    .eq('barcode', scannedBarcode)
-                    .single();
-
-                await new Promise(resolve => setTimeout(resolve, 1500));
-
-                setProductInfo({
-                    name: data?.name || "Organic Almond Milk",
-                    brand: data?.brand || "Simple Truth",
-                    imageUrl: "https://via.placeholder.com/150",
-                    status: "Good"
-                });
-                setIsLoading(false);
-            };
-            fetchProduct();
+    function updateProfile(next: UserProfile) {
+        setProfile(next);
+        saveProfile(next);
+        if (session && session !== 'loading') {
+            pushRemoteProfile(session.user.id, next);
         }
-    }, [scannedBarcode, productInfo]);
+    }
 
-    const handleScanButtonClick = () => {
-        setIsScanning(true);
-        setScannedBarcode(null);
-        setProductInfo(null);
-    };
+    function finishOnboarding(next: UserProfile) {
+        updateProfile(next);
+        markOnboardedLocal();
+        setOnboarded(true);
+    }
+
+    function skipOnboarding() {
+        markOnboardedLocal();
+        setOnboarded(true);
+    }
+
+    function restartOnboarding() {
+        clearOnboardedLocal();
+        setOnboarded(false);
+    }
+
+    // Initial session check still resolving: render a calm placeholder.
+    if (session === 'loading') {
+        return (
+            <main className="min-h-screen bg-lens-bg flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full border-2 border-lens-leaf/30 border-t-lens-leaf animate-spin" />
+            </main>
+        );
+    }
+
+    // Not signed in and hasn't chosen guest yet → gate behind AuthScreen.
+    if (!session && !guest) {
+        return <AuthScreen onContinueAsGuest={continueAsGuest} />;
+    }
+
+    // First launch (or user re-ran setup) → onboarding wizard.
+    if (!onboarded) {
+        return <OnboardingScreen initial={profile} onComplete={finishOnboarding} onSkip={skipOnboarding} />;
+    }
 
     return (
-        <div className="min-h-screen bg-slate-50 flex flex-col items-center p-6 font-sans">
-            <header className="w-full max-w-md flex justify-between items-center mb-12">
-                <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Nutrilens</h1>
-                <div className="bg-white p-2 rounded-full shadow-sm">
-                    <ShieldCheck className="text-emerald-500" size={24} />
-                </div>
-            </header>
+        <main className="min-h-screen bg-lens-bg flex justify-center items-start sm:items-center p-0 sm:p-6">
+            <div className="w-full max-w-[440px] sm:h-[880px] bg-lens-bg sm:rounded-[2.75rem] overflow-hidden flex flex-col sm:border sm:border-lens-beige sm:shadow-lens relative">
 
-            <main className="w-full max-w-md flex-1 flex flex-col justify-center items-center">
-                {!isScanning && !productInfo ? (
-                    <button
-                        onClick={handleScanButtonClick}
-                        className="w-48 h-48 rounded-full bg-white shadow-xl flex flex-col items-center justify-center border-4 border-emerald-50 border-dashed hover:border-emerald-200 transition-all"
-                    >
-                        <Camera size={48} className="text-emerald-600 mb-2" />
-                        <span className="text-sm font-medium text-slate-500">Tap to Scan</span>
-                    </button>
-                ) : (
-                    <div className="w-full">
-                        {isScanning ? (
-                            <div className="w-full aspect-square bg-black rounded-3xl overflow-hidden relative shadow-2xl flex items-center justify-center">
-                                <div className="absolute inset-0 flex items-center justify-center text-white text-sm opacity-50 text-center px-4">
-                                    {isLoading ? "Scanning for barcode..." : "Barcode detected!"}
-                                </div>
-                                <div className="absolute inset-x-8 top-1/2 h-0.5 bg-emerald-400 shadow-[0_0_15px_rgba(52,211,153,0.8)] animate-pulse" />
-                            </div>
-                        ) : productInfo ? (
-                            <div className="w-full bg-white rounded-2xl shadow-lg p-6 text-center animate-in fade-in zoom-in duration-300">
-                                <h2 className="text-2xl font-bold text-slate-800 mb-2">{productInfo.name}</h2>
-                                <p className="text-slate-600 mb-4">{productInfo.brand}</p>
-                                <img src={productInfo.imageUrl} alt={productInfo.name} className="mx-auto w-32 h-32 object-contain mb-4 rounded-lg" />
-                                <div className="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-emerald-100 text-emerald-700 mb-4">
-                                    <ShieldCheck size={16} className="mr-1" /> {productInfo.status}
-                                </div>
-                                <button type="button" onClick={handleScanButtonClick} className="mt-6 w-full bg-emerald-600 text-white py-3 rounded-xl font-semibold hover:bg-emerald-700 transition-colors">
-                                    Scan Another
-                                </button>
-                            </div>
-                        ) : null}
+                {/* Header */}
+                <header className="px-6 pt-12 pb-4 flex items-center justify-between">
+                    <div>
+                        <h1 className="text-2xl font-medium text-lens-ink tracking-tight">Neutralens</h1>
+                        <p className="text-[11px] text-lens-muted mt-0.5">Clarity through a lens</p>
                     </div>
-                )}
+                    <div className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-lens-leaf animate-pulse" />
+                        <span className="text-[10px] text-lens-leaf uppercase tracking-[0.2em]">Live</span>
+                    </div>
+                </header>
 
-                <div className="mt-12 w-full">
-                    <div className="relative">
-                        <Search className="absolute left-4 top-3.5 text-slate-400" size={18} />
-                        <input type="text" placeholder="Search product..." className="w-full bg-white border-none rounded-2xl py-4 pl-12 pr-4 shadow-sm outline-none" />
-                    </div>
+                {/* Active screen */}
+                <div className="flex-1 overflow-y-auto px-5 pb-28 pt-2">
+                    {tab === 'scan' && <ScanScreen profile={profile} />}
+                    {tab === 'search' && <SearchScreen profile={profile} />}
+                    {tab === 'profile' && (
+                        <ProfileScreen
+                            profile={profile}
+                            onChange={updateProfile}
+                            session={session}
+                            onSignedOut={() => {
+                                if (typeof window !== 'undefined') window.localStorage.removeItem('neutralens.guest');
+                                setGuest(false);
+                            }}
+                            onRestartOnboarding={restartOnboarding}
+                        />
+                    )}
                 </div>
-            </main>
-            <footer className="mt-8 text-slate-400 text-xs uppercase tracking-widest font-semibold">
-                Phase 1 MVP
-            </footer>
-        </div>
+
+                {/* Floating bottom nav */}
+                <nav className="absolute bottom-5 left-5 right-5 bg-lens-surface/90 backdrop-blur-xl rounded-full border border-lens-beige shadow-lens flex justify-around items-center py-2.5">
+                    <NavItem icon={ScanLine} label="Scan"    active={tab === 'scan'}    onClick={() => setTab('scan')} />
+                    <NavItem icon={Search}   label="Search"  active={tab === 'search'}  onClick={() => setTab('search')} />
+                    <NavItem icon={User}     label="Profile" active={tab === 'profile'} onClick={() => setTab('profile')} />
+                </nav>
+            </div>
+        </main>
+    );
+}
+
+function NavItem({ icon: Icon, label, active, onClick }: {
+    icon: LucideIcon;
+    label: string;
+    active: boolean;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            onClick={onClick}
+            className={`flex flex-col items-center gap-0.5 px-5 py-1 rounded-full transition-colors ${
+                active ? 'text-lens-leaf' : 'text-lens-muted hover:text-lens-ink'
+            }`}
+        >
+            <Icon className="w-5 h-5" strokeWidth={active ? 2 : 1.5} />
+            <span className="text-[9px] uppercase tracking-[0.15em]">{label}</span>
+        </button>
     );
 }

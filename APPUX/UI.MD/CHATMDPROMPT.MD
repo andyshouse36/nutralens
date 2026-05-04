@@ -11,17 +11,17 @@ Neutralens is an AI-powered product intelligence platform that analyzes food and
 * AI-driven explanations and recommendations
 * Cross-platform product intelligence (food, supplements, cosmetics)
 
----
 
-## 3. Core Features
 
-### 3.1 Smart Scan (v1)
+## phase 3. Core Features
+
+### phase 3.1 Smart Scan (v1)
 
 * Barcode scanning
 * Image recognition (future)
 * Manual search (required improvement over Yuka)
 
-### 3.2 Product Intelligence Engine
+### phase 3.2 Product Intelligence Engine
 
 For each product:
 
@@ -30,7 +30,7 @@ For each product:
 * Additives risk scoring
 * Nutritional analysis
 
-### 3.3 Personalization Layer (KEY DIFFERENTIATOR)
+### phase 3.3 Personalization Layer (KEY DIFFERENTIATOR)
 
 User profile includes:
 
@@ -46,7 +46,7 @@ Output:
 
 ---
 
-### 3.4 Location + Availability (GAME CHANGER)
+### phase  3.4 Location + Availability (GAME CHANGER)
 
 * Nearby stores carrying product
 * Store-level availability (API integration or scraping)
@@ -55,7 +55,7 @@ Output:
 
 ---
 
-### 3.5 Price Intelligence
+### phase 3.5 Price Intelligence
 
 * Real-time price comparison
 * Cheapest nearby option
@@ -64,7 +64,7 @@ Output:
 
 ---
 
-### 3.6 Alternative Engine (Upgrade Yuka)
+### phase 3.6 Alternative Engine (Upgrade Yuka)
 
 * Healthier alternatives
 * Cheaper alternatives
@@ -73,7 +73,7 @@ Output:
 
 ---
 
-### 3.7 AI Explainability Layer
+### phase 3.7 AI Explainability Layer
 
 * Explain ingredients in plain English
 * Example:
@@ -83,7 +83,7 @@ Output:
 
 ---
 
-### 3.8 No-Scan Mode (Critical)
+### phase 3.8 No-Scan Mode (Critical)
 
 * Search any product
 * Browse categories
@@ -92,7 +92,7 @@ Output:
 
 ---
 
-### 3.9 Community + Data Layer (Future)
+### phase 3.9 Community + Data Layer (Future)
 
 * User reviews
 * Product corrections
@@ -100,15 +100,15 @@ Output:
 
 ---
 
-## 4. Data Sources
+## phase 4. Data Sources
 
-### 4.1 Initial (MVP)
+### phase 4.1 Initial (MVP)
 
 * Firecrawl scraping (Yuka-style sites, OpenFoodFacts, retailer sites)
 * Public nutrition APIs
 * Retailer APIs (Walmart, Target, Whole Foods if available)
 
-### 4.2 Future
+### phase 4.2 Future
 
 * Direct retailer partnerships
 * Manufacturer integrations
@@ -116,9 +116,9 @@ Output:
 
 ---
 
-## 5. AI Architecture
+## phase 5. AI Architecture
 
-### 5.1 Scoring Model
+### phase 5.1 Scoring Model
 
 * Input:
 
@@ -130,7 +130,7 @@ Output:
 
   * Personalized score (0–100)
 
-### 5.2 LLM Layer
+### phase 5.2 LLM Layer
 
 * Ingredient explanation
 * Recommendation reasoning
@@ -138,7 +138,7 @@ Output:
 
 ---
 
-## 6. UX Flow
+## phase  6. UX Flow
 
 ### Scan Flow:
 
@@ -150,7 +150,7 @@ Search → Product List → Filters (health, price, distance) → Select Product
 
 ---
 
-## 7. Monetization
+### phase 7. Monetization
 
 * Freemium model:
 
@@ -167,7 +167,7 @@ Search → Product List → Filters (health, price, distance) → Select Product
 
 ---
 
-## 8. Competitive Advantage
+## phase 8. Competitive Advantage
 
 | Feature            | Yuka | Neutralens |
 | ------------------ | ---- | ---------- |
@@ -180,7 +180,7 @@ Search → Product List → Filters (health, price, distance) → Select Product
 
 ---
 
-## 9. MVP Scope (Build THIS first)
+### phase 9. MVP Scope (Build THIS first)
 
 1. Barcode scan
 2. Product page (score + ingredients)
@@ -190,7 +190,7 @@ Search → Product List → Filters (health, price, distance) → Select Product
 
 ---
 
-## 10. Future Vision
+### phase 10. Future Vision
 
 Neutralens becomes:
 
